@@ -1,0 +1,29 @@
+{
+  "name": "jeevan-kavach",
+  "version": "1.0.0",
+  "description": "Jeevan Kavach 2047: AI-powered health protection system (Express + SQLite + React)",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node server/seed.js",
+    "build": "npm --prefix client install && npm --prefix client run build",
+    "test": "node --test server/test/*.test.js client/test/*.test.mjs",
+    "e2e": "node e2e/run.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.7.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "pdfkit": "^0.21.0",
+    "zod": "^3.24.1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

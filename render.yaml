@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: jeevan-kavach
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk: { name: data, mountPath: /data, sizeGB: 1 }
+    envVars:
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: SEED_DEMO, value: "1" }
+      - { key: GROQ_API_KEY, sync: false }
+      - { key: OPENAI_API_KEY, sync: false }
+      - { key: ANTHROPIC_API_KEY, sync: false }

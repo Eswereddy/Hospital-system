@@ -1,0 +1,10 @@
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+import Track from './pages/Track.jsx';
+import ProviderLink from './pages/ProviderLink.jsx';
+import './styles.css';
+if ('serviceWorker' in navigator && import.meta.env.PROD) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+const part = location.pathname.split('/');
+const page = part[1] === 'track' ? <Track token={part[2]} /> : part[1] === 'amb' ? <ProviderLink token={part[2]} /> : <App />;
+createRoot(document.getElementById('root')).render(page);
