@@ -28,9 +28,10 @@ module.exports = {
   seedDemo: process.env.SEED_DEMO ? process.env.SEED_DEMO !== '0' : !prod,
   clientDist: path.join(__dirname, '..', 'client', 'dist'),
   ai: {
-    order: (process.env.AI_PROVIDERS || 'groq,openai,anthropic').split(',').map((s) => s.trim()).filter(Boolean),
+    order: (process.env.AI_PROVIDERS || 'groq,gemini,openai,anthropic').split(',').map((s) => s.trim()).filter(Boolean),
     timeoutMs: Number(process.env.AI_TIMEOUT_MS || 12000),
     groq: { key: process.env.GROQ_API_KEY, base: process.env.GROQ_BASE_URL || 'https://api.groq.com/openai/v1', model: process.env.GROQ_MODEL || 'llama-3.3-70b-versatile', visionModel: process.env.GROQ_VISION_MODEL || 'meta-llama/llama-4-scout-17b-16e-instruct' },
+    gemini: { key: process.env.GEMINI_API_KEY, base: process.env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai', model: process.env.GEMINI_MODEL || 'gemini-2.5-flash' },
     openai: { key: process.env.OPENAI_API_KEY, base: process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1', model: process.env.OPENAI_MODEL || 'gpt-4o-mini' },
     anthropic: { key: process.env.ANTHROPIC_API_KEY, base: process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com', model: process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5' }
   }

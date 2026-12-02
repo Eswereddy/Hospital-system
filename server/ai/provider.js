@@ -1,6 +1,6 @@
 'use strict';
 /**
- * LLM provider chain with failover: Groq -> OpenAI -> Anthropic (order set by AI_PROVIDERS).
+ * LLM provider chain with failover: Groq -> Gemini -> OpenAI -> Anthropic (order set by AI_PROVIDERS).
  * Providers without an API key are skipped. A provider that fails 3 times in a row is skipped for 60 seconds.
  * If every provider fails, generate() throws AIUnavailable and callers use their rules-based fallback.
  */
@@ -31,6 +31,7 @@ const mapContent = (m, style) => {
 
 const adapters = {
   async groq(cfg, req) { return openaiStyle(cfg, req); },
+  async gemini(cfg, req) { return openaiStyle(cfg, req); }, // Google's OpenAI-compatible endpoint
   async openai(cfg, req) { return openaiStyle(cfg, req); },
   async anthropic(cfg, { system, messages, maxTokens, timeoutMs }) {
     const data = await post(`${cfg.base}/v1/messages`, { 'x-api-key': cfg.key, 'anthropic-version': '2023-06-01' },

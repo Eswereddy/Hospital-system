@@ -16,7 +16,7 @@ Development with hot reload: `npm run dev` (API on 4000) and `npm --prefix clien
 Demo logins, password `demo1234`: citizen `9000000001`, volunteer `9000000010`, doctors `9000000020/21/22`, officer `9000000099`.
 
 ## AI
-Copy `.env.example` to `.env` and add any of `GROQ_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`. Calls go Groq, then OpenAI, then Anthropic; a provider that fails 3 times is skipped for 60 s.
+Copy `.env.example` to `.env` and add any of `GROQ_API_KEY`, `GEMINI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`. Calls go Groq, then Gemini, then OpenAI, then Anthropic; a provider that fails 3 times is skipped for 60 s.
 With no key, or if all fail, built-in rules answer, so the app never breaks. Used for: plain-language result explanation (English/Telugu), health assistant, consult-note draft for the doctor (doctor edits before saving).
 Safety: emergency symptoms in chat always get the "call 108" reply from code, never from a model. The risk level comes from a transparent rules engine (IDRS, BP and glucose cut-offs), not from the AI.
 

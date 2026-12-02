@@ -9,5 +9,6 @@ services:
       - { key: JWT_SECRET, generateValue: true }
       - { key: SEED_DEMO, value: "1" }
       - { key: GROQ_API_KEY, sync: false }
+      - { key: GEMINI_API_KEY, sync: false }
       - { key: OPENAI_API_KEY, sync: false }
       - { key: ANTHROPIC_API_KEY, sync: false }
