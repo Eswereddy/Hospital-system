@@ -230,6 +230,7 @@ test('audit: logins and changes are recorded, reads of a person by staff are rec
 });
 
 test('scheme finder: answers are stored and drive the result; older clients still work', async () => {
+  t.db.prepare('DELETE FROM family_members WHERE patient_id=?').run(me.id); // the demo seed adds a family; these tests start from an empty list
   const body = { card: 'white', size: 4, income: 180000, eldest_age: 72, pmjay: 'yes', staff: 'none' };
   const put = await t.call(`/patients/${me.id}/cover`, { method: 'PUT', token: citizen.token, body });
   assert.strictEqual(put.status, 200);
@@ -281,6 +282,7 @@ test('claim started from the finder keeps its scheme and warns about hospitals t
 });
 
 test('family members change the result and get their own notes', async () => {
+  t.db.prepare('DELETE FROM family_members WHERE patient_id=?').run(me.id); // the demo seed adds a family; these tests start from an empty list
   await t.call(`/patients/${me.id}/cover`, { method: 'PUT', token: citizen.token, body: { card: 'white', size: 2, income: 120000, eldest_age: 40, pmjay: 'unknown' } });
   const add = await t.call(`/patients/${me.id}/cover/family`, { method: 'POST', token: citizen.token, body: { name: 'Subbamma', relation: 'mother', age: 73, pmjay: 'yes' } });
   assert.strictEqual(add.status, 201);
