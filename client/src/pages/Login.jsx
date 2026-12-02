@@ -33,6 +33,18 @@ export default function Login({ onLogin }) {
     } catch (e2) { setErr(e2.message); } finally { setBusy(false); }
   };
   return (
+    <div className="login-wrap">
+    <aside className="login-hero" aria-hidden="true">
+      <div className="lh-logo">❤</div>
+      <h2>Health protection for every family</h2>
+      <ul>
+        <li>🩺 Free risk screening in minutes</li>
+        <li>📹 Teleconsult with a doctor</li>
+        <li>🚨 One-tap SOS with live location</li>
+        <li>🩸 Blood donors &amp; hospitals nearby</li>
+        <li>🗣️ Works in Telugu and English, even offline</li>
+      </ul>
+    </aside>
     <div className="login">
       <div className="row between"><h1 style={{ color: 'var(--brand)' }}>❤ Jeevan Kavach</h1><button className="btn ghost sm" onClick={() => setLang(lang === 'en' ? 'te' : 'en')}>{lang === 'en' ? 'తెలుగు' : 'English'}</button></div>
       <p className="muted">Screening, teleconsult, cover and emergency help for every family.</p>
@@ -69,6 +81,7 @@ export default function Login({ onLogin }) {
       <div className="card small"><b>Demo accounts</b> (password <code>demo1234</code>)
         <div className="demo">{DEMOS.map(([n, p]) => <button key={p} className="btn ghost sm" type="button" onClick={() => { goMode('login'); setF({ ...f, phone: p, password: 'demo1234' }); }}>{n}</button>)}</div>
       </div>
+    </div>
     </div>
   );
 }

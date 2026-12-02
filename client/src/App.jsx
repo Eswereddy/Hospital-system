@@ -46,18 +46,18 @@ export default function App() {
   const login = (token) => { setToken(token); setBooting(true); load(); };
   const logout = () => { setToken(null); closeEvents(); setUser(null); setPatient(null); };
 
-  if (booting) return <main><p className="muted">Loading…</p></main>;
+  if (booting) return <main><div className="card" aria-busy="true"><div className="skel" style={{ width: '60%' }} /><div className="skel" style={{ width: '85%' }} /><div className="skel" style={{ width: '40%' }} /></div></main>;
   if (!user) return <Ctx.Provider value={{ lang, setLang, t, say }}><Login onLogin={login} /><Toast m={toast} /></Ctx.Provider>;
 
   const Page = { citizen: Citizen, volunteer: Volunteer, doctor: Doctor, admin: Admin }[user.role];
   return (
     <Ctx.Provider value={{ user, patient, lang, setLang, t, say, reload: load }}>
       <header className="top">
-        <div className="brand">❤ Jeevan Kavach <small>{user.role}</small></div>
+        <div className="brand"><span className="logo" aria-hidden="true">❤</span><span>Jeevan Kavach</span> <small className="role">{user.role}</small></div>
         <Bell />
         <button className="btn ghost sm" onClick={() => setLang(lang === 'en' ? 'te' : 'en')} aria-label="Switch language">{lang === 'en' ? 'తెలుగు' : 'English'}</button>
-        <button className="btn ghost sm" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle dark mode">Theme</button>
-        <span className="small muted">{user.name}</span>
+        <button className="btn ghost sm" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle dark mode">{theme === 'dark' ? '☀️' : '🌙'}</button>
+        <span className="avatar" title={user.name}>{(user.name || '?').trim().charAt(0).toUpperCase()}</span>
         <button className="btn ghost sm" onClick={logout}>{t('Sign out')}</button>
       </header>
       {(!online || queued > 0) && <div className={`alert ${online ? 'info' : 'urgent'}`} role="status" style={{ margin: 0, borderRadius: 0, textAlign: 'center' }}>{online ? `Uploading ${queued} saved item(s)…` : `You are offline. ${queued ? `${queued} item(s) saved on this phone.` : 'Checks and visits you record are saved on this phone and uploaded later.'}`}</div>}

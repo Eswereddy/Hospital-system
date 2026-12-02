@@ -14,7 +14,7 @@ export default function Home({ pid, person, go }) {
   const lv = person.latest && person.latest.level;
   return (
     <>
-      <div className="card hero">
+      <div className={`card hero hero-${lv || 'none'}`}>
         <div style={{ flex: 1, minWidth: 220 }}>
           <h2>{person.name}, {person.age}</h2>
           <p className="muted small">{person.village} · Health ID {person.abha} (demo)</p>
@@ -23,6 +23,11 @@ export default function Home({ pid, person, go }) {
           <p>{lv ? NEXT[lv] : 'Start with a quick check of blood pressure and sugar.'}</p>
         </div>
         <button className="btn" onClick={() => go('risk')}>{t('Check my risk')}</button>
+      </div>
+      <div className="quick" role="group" aria-label="Quick actions">
+        {[['sos', '🚨', 'SOS', 'sos'], ['care', '👨‍⚕️', 'Teleconsult', 'care'], ['ambulance', '🚑', 'Ambulance', 'ambulance'], ['blood', '🩸', 'Blood', 'blood'], ['hospitals', '🏥', 'Hospitals', 'hospitals'], ['meds', '💊', 'Medicines', 'meds'], ['reports', '📄', 'Reports', 'reports'], ['cover', '🛡️', 'Cover', 'cover']].map(([k, ic, label, cls]) => (
+          <button key={k} className={`q q-${cls}`} onClick={() => go(k)}><span className="qi" aria-hidden="true">{ic}</span><span>{t(label)}</span></button>
+        ))}
       </div>
       <div className="grid">
         <div className="card"><h3>Upcoming consults</h3>

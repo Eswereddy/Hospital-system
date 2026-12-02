@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../api.js';
 import { useApp } from '../App.jsx';
-import { Tabs } from './ui.jsx';
+import { Tabs, Loading } from './ui.jsx';
 import Home from './tabs/Home.jsx';
 import Risk from './tabs/Risk.jsx';
 import Family from './tabs/Family.jsx';
@@ -27,7 +27,7 @@ export default function PersonApp({ pid, start = 'home' }) {
   const [p, setP] = useState(null);
   const refresh = () => api(`/patients/${pid}`).then(setP).catch(() => {});
   useEffect(() => { setP(null); setTab(start); refresh(); }, [pid, start]);
-  if (!p) return <main><p className="muted">Loading…</p></main>;
+  if (!p) return <main><Loading rows={4} /></main>;
   const props = { pid, person: p, refresh, go: setTab };
   const tabs = [['home', t('Home')], ['risk', t('Risk check')], ['family', t('Family health')], ['care', t('Teleconsult')], ['cover', t('Cover')], ['sos', t('SOS')], ['ambulance', t('Ambulance')], ['blood', t('Blood')], ['hospitals', t('Hospitals')], ['trends', 'Trends'], ['reports', 'Reports'], ['meds', 'Medicines'], ...(p.sex === 'F' ? [['mch', 'Mother & child']] : []), ['rehab', t('Rehab')], ['wear', t('Wearable')], ['id', t('Health ID')]];
   return (
